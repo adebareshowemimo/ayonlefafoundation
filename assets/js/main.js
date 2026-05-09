@@ -124,9 +124,6 @@ document.addEventListener('DOMContentLoaded', () => {
         itemDiv.innerHTML = `
             ${mediaHtml}
             ${playIconHtml}
-            <div class="gallery-overlay">
-                <p>${item.caption}</p>
-            </div>
         `;
         
         itemDiv.addEventListener('click', () => openLightbox(index));
@@ -179,8 +176,6 @@ document.addEventListener('DOMContentLoaded', () => {
             img.alt = item.caption;
             lightboxMediaContainer.appendChild(img);
         }
-        
-        lightboxCaption.textContent = item.caption;
     }
 
     function showNext() {

@@ -251,6 +251,10 @@ h1, h2, h3, h4, h5, h6, .hero-title, .section-heading, .name-full {
     box-shadow: none;
 }
 
+.hover-gold:hover {
+    color: var(--color-gold-muted) !important;
+}
+
 /* 7. FOOTER */
 .footer {
     background-color: var(--color-black-subtle);
