@@ -1,0 +1,257 @@
+/* =========================================
+   VARIABLES & GLOBAL STYLES (OVERRIDING BOOTSTRAP)
+   ========================================= */
+:root {
+    /* Color Palette */
+    --color-indigo: #2c3e50;
+    --color-indigo-dark: #1a252f;
+    --color-brown-deep: #4a3b32;
+    --color-brown-light: #8c6b53;
+    --color-cream: #f9f6f0;
+    --color-clay: #c68c65;
+    --color-gold-muted: #d4af37;
+    --color-black-subtle: #222222;
+    --color-red-accent: #900C3F; /* Deep Royal Red touch */
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--color-black-subtle);
+    background-color: var(--color-cream);
+    overflow-x: hidden;
+}
+
+.font-heading {
+    font-family: 'Playfair Display', serif;
+}
+
+h1, h2, h3, h4, h5, h6, .hero-title, .section-heading, .name-full {
+    font-family: 'Playfair Display', serif;
+}
+
+/* Custom Text Colors */
+.text-brown { color: var(--color-brown-deep) !important; }
+.text-gold { color: var(--color-gold-muted) !important; }
+.text-clay { color: var(--color-clay) !important; }
+.text-indigo { color: var(--color-indigo) !important; }
+.text-red-accent { color: var(--color-red-accent) !important; }
+.bg-cream { background-color: var(--color-cream) !important; }
+
+/* Utilities */
+.tracking-wide { letter-spacing: 1px; }
+.tracking-wider { letter-spacing: 2px; }
+.tracking-widest { letter-spacing: 4px; }
+
+/* Section Heading Accents */
+.section-heading::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background-color: var(--color-red-accent);
+}
+
+/* Custom Buttons */
+.btn-custom-red {
+    background-color: var(--color-red-accent);
+    color: #fff;
+    border: none;
+    transition: all 0.3s ease;
+}
+.btn-custom-red:hover {
+    background-color: #6C092F;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.btn-outline-indigo {
+    color: var(--color-indigo);
+    border: 2px solid var(--color-indigo);
+    background-color: transparent;
+    transition: all 0.3s ease;
+}
+.btn-outline-indigo:hover {
+    background-color: var(--color-indigo);
+    color: #fff;
+}
+
+.btn-custom-gold {
+    background-color: var(--color-gold-muted);
+    color: var(--color-black-subtle);
+    transition: all 0.3s ease;
+}
+.btn-custom-gold:hover {
+    background-color: #e6c245;
+}
+
+/* 1. HERO SECTION */
+.hero {
+    background-color: var(--color-brown-deep);
+    background-image: radial-gradient(var(--color-brown-light) 1px, transparent 1px);
+    background-size: 20px 20px;
+    background-attachment: fixed;
+}
+
+.hero-overlay {
+    background: linear-gradient(rgba(44, 62, 80, 0.85), rgba(144, 12, 63, 0.4)); /* Blending indigo with the red accent */
+}
+
+.custom-badge {
+    background-color: var(--color-red-accent);
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+}
+
+/* 3. GALLERY SECTION */
+.gallery-grid {
+    column-count: 1;
+    column-gap: 1rem;
+}
+
+@media (min-width: 600px) {
+    .gallery-grid { column-count: 2; }
+}
+
+@media (min-width: 900px) {
+    .gallery-grid { column-count: 3; }
+}
+
+.gallery-item {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    border: 4px solid #fff;
+    break-inside: avoid;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.gallery-item img,
+.gallery-item video {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.gallery-item:hover img,
+.gallery-item:hover video {
+    transform: scale(1.03);
+}
+
+/* Play icon for videos */
+.play-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px;
+    height: 60px;
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-red-accent);
+    font-size: 24px;
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+
+.play-icon::after {
+    content: '';
+    display: block;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 10px 0 10px 16px;
+    border-color: transparent transparent transparent var(--color-red-accent);
+    margin-left: 5px;
+}
+
+.gallery-item:hover .play-icon {
+    background-color: var(--color-red-accent);
+    transform: translate(-50%, -50%) scale(1.1);
+}
+.gallery-item:hover .play-icon::after {
+    border-color: transparent transparent transparent #fff;
+}
+
+/* Lightbox */
+.lightbox {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(26, 37, 47, 0.95);
+    z-index: 1050; /* Above bootstrap modal if any */
+    display: none;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.lightbox.active {
+    display: flex;
+    opacity: 1;
+}
+
+#lightbox-media img,
+#lightbox-media video {
+    max-width: 100%;
+    max-height: 75vh;
+    object-fit: contain;
+    border-radius: 4px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+}
+
+.lightbox-close:hover,
+.lightbox-prev:hover,
+.lightbox-next:hover {
+    color: var(--color-red-accent) !important;
+    transform: scale(1.1);
+    transition: all 0.2s;
+}
+
+/* 4. MISSION CARDS */
+.mission-card {
+    border-top: 4px solid var(--color-red-accent) !important;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.mission-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* 5. DONATE SECTION */
+.donate {
+    background-image: radial-gradient(var(--color-clay) 1px, transparent 1px);
+    background-size: 30px 30px;
+    background-position: center;
+}
+
+/* 6. NOTIFY SECTION */
+.notify {
+    background-color: var(--color-indigo-dark);
+}
+.notify input::placeholder {
+    color: rgba(255,255,255,0.6) !important;
+}
+.notify input:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+/* 7. FOOTER */
+.footer {
+    background-color: var(--color-black-subtle);
+}
