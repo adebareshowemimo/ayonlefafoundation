@@ -75,6 +75,36 @@ document.addEventListener('DOMContentLoaded', () => {
             src: 'assets/images/gallery-10.png',
             thumb: 'assets/images/gallery-10.png',
             caption: 'Ancestral Connections'
+        },
+        {
+            type: 'image',
+            src: 'assets/images/gallery-11.jpeg',
+            thumb: 'assets/images/gallery-11.jpeg',
+            caption: 'Yoruba Traditional Ceremony'
+        },
+        {
+            type: 'image',
+            src: 'assets/images/gallery-12.jpeg',
+            thumb: 'assets/images/gallery-12.jpeg',
+            caption: 'Cultural Custodian'
+        },
+        {
+            type: 'image',
+            src: 'assets/images/gallery-13.jpeg',
+            thumb: 'assets/images/gallery-13.jpeg',
+            caption: 'Ifa Heritage Performance'
+        },
+        {
+            type: 'image',
+            src: 'assets/images/gallery-14.jpeg',
+            thumb: 'assets/images/gallery-14.jpeg',
+            caption: 'Community Gathering'
+        },
+        {
+            type: 'image',
+            src: 'assets/images/gallery-15.jpeg',
+            thumb: 'assets/images/gallery-15.jpeg',
+            caption: 'Preserving the Ancestral Legacy'
         }
     ];
 
